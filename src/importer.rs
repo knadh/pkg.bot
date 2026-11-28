@@ -85,6 +85,7 @@ struct SrcPackage {
 #[derive(serde::Deserialize, serde::Serialize)]
 struct SrcPackageMeta {
     repology_id: i64,
+    vulnerable: bool,
 }
 
 /// SQLite package.

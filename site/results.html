@@ -54,6 +54,8 @@
                 <a class="package-name" href="{{ consts.root_url | safe }}/repos/{{ repo.slug }}/{{ p.slug | urlencode }}">{{ p.name }}</a>
                 {% if package_urls[p.slug] is defined %}<a class="text-light" href="{{ package_urls[p.slug] }}" rel="noreferrer noopener" aria-label="View {{ p.name }} on {{ repo.name }}" title="View on {{ repo.name }}"><svg class="icon icon-external-link" aria-hidden="true" focusable="false"><use href="/static/icons.svg?v={{ asset_ver }}#external-link"></use></svg></a>{% endif %}
               </div>
+              {% set vulnerability_package = p %}
+              {% include "partials/package-vulnerability.html" %}
               {% if p.slug != p.name %}<p class="slug"><code>{{ p.slug }}</code></p>{% endif %}
               {% if p.excerpt or p.description %}
               <p class="excerpt">

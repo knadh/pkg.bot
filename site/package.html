@@ -42,6 +42,8 @@
             <td class="hstack">
               {% if pkg.version %}{{ pkg.version }}{% else %}<span class="text-light" aria-label="Version unavailable">—</span>{% endif %}
               <span class="status">{{ pkg.status }}</span>
+              {% set vulnerability_package = pkg %}
+              {% include "partials/package-vulnerability.html" %}
             </td>
           </tr>
           <tr>
@@ -122,7 +124,7 @@
           <tr><th>First seen</th><td>{{ pkg.created_at | truncate(length=10, end="") }}</td></tr>
           <tr><th>Last changed</th><td>{{ pkg.updated_at | truncate(length=10, end="") }}</td></tr>
           {%- for key, val in pkg.meta %}
-          {% if key != "id" and key != "shadow" and key != "subrepos" and key != "arch" and key != "versionclass" and key != "flags" and key != "package" and key != "family" %}
+          {% if key != "id" and key != "shadow" and key != "subrepos" and key != "arch" and key != "versionclass" and key != "flags" and key != "package" and key != "family" and key != "vulnerable" %}
           <tr><th>{{ key | replace(from="_", to=" ") | capitalize }}</th><td>{{ val }}</td></tr>
           {% endif %}
           {%- endfor %}
